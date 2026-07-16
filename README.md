@@ -1,7 +1,9 @@
 # 7Cam - Local Camera Server
 
 <p align="center">
-  <img src="frame.jpg" alt="7Cam Stream Demo" width="600"/>
+  <img src="app_screenshot.jpg" alt="7Cam App Interface" width="300"/>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="frame.jpg" alt="7Cam Stream Demo" width="300"/>
 </p>
 
 **7Cam** là một ứng dụng Android tối giản giúp tận dụng các điện thoại thông minh cũ (chạy Android 6.0 trở lên) thành một Camera Server cục bộ (Local). Ứng dụng sử dụng camera sau của thiết bị để thu hình và phát trực tiếp (broadcast) qua mạng Wi-Fi/LAN nội bộ.
