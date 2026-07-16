@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Main Content -->
+    <LinearLayout
+        android:id="@+id/mainContent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:weightSum="100"
+        android:background="#000000"
+        tools:context=".MainActivity">
+
+        <!-- Top Half: Camera Preview -->
+        <FrameLayout
+            android:id="@+id/cameraPreviewContainer"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="55"
+            android:background="#000000">
+
+            <!-- PreviewView for Camera Preview -->
+            <androidx.camera.view.PreviewView
+                android:id="@+id/cameraSurfaceView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:keepScreenOn="true" />
+
+                
+            <TextView
+                android:id="@+id/liveIndicator"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="LIVE"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:background="#CCFF0000"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="4dp"
+                android:layout_margin="16dp"
+                android:visibility="gone"
+                tools:visibility="visible" />
+
+        </FrameLayout>
+
+        <!-- Bottom Half: Control & Information Panel -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="45"
+            android:background="#121212"
+            android:padding="24dp">
+
+            <!-- Eco Mode Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEcoMode"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tắt màn hình"
+                android:textColor="#9E9E9E"
+                app:strokeColor="#9E9E9E"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <!-- Keep Screen On Switch -->
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/swKeepScreenOn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Keep Screen On"
+                android:textColor="#FFFFFF"
+                android:checked="true"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="8dp" />
+
+            <!-- Server Status -->
+            <TextView
+                android:id="@+id/tvServerStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Server Status: Stopped"
+                android:textColor="#9E9E9E"
+                android:textSize="16sp"
+                app:layout_constraintTop_toBottomOf="@id/btnEcoMode"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginTop="16dp" />
+
+            <!-- IP Address / URL -->
+            <TextView
+                android:id="@+id/tvIpAddress"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="No Network Connection"
+                android:textColor="#FFFFFF"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:textAlignment="center"
+                app:layout_constraintTop_toBottomOf="@id/tvServerStatus"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintBottom_toTopOf="@id/svLogs"
+                android:layout_marginTop="16dp"
+                tools:text="http://192.168.1.15:8080" />
+
+            <!-- Server Logs -->
+            <ScrollView
+                android:id="@+id/svLogs"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                app:layout_constraintTop_toBottomOf="@id/tvIpAddress"
+                app:layout_constraintBottom_toTopOf="@id/btnToggleServer"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="16dp">
+                
+                <TextView
+                    android:id="@+id/tvLogs"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="#00FF00"
+                    android:textSize="12sp"
+                    android:fontFamily="monospace"
+                    android:text="> System Ready\n" />
+            </ScrollView>
+
+            <!-- Toggle Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnToggleServer"
+                android:layout_width="0dp"
+                android:layout_height="64dp"
+                android:text="START SERVER"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:cornerRadius="32dp"
+                app:backgroundTint="#2196F3"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintWidth_percent="0.8" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
+
+    <!-- Eco Mode Black Overlay -->
+    <FrameLayout
+        android:id="@+id/ecoModeOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#000000"
+        android:visibility="gone"
+        android:clickable="true"
+        android:focusable="true">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="Double tap to wake"
+            android:textColor="#333333"
+            android:textSize="14sp" />
+    </FrameLayout>
+
+</FrameLayout>

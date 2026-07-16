@@ -1,0 +1,13 @@
+Initialized native services in: /Users/dinhtrungkien/.gradle/native
+Initialized jansi services in: /Users/dinhtrungkien/.gradle/native
+Received JVM installation metadata from '/opt/homebrew/Cellar/openjdk/26.0.1/libexec/openjdk.jdk/Contents/Home': {JAVA_HOME=/opt/homebrew/Cellar/openjdk/26.0.1/libexec/openjdk.jdk/Contents/Home, JAVA_VERSION=26.0.1, JAVA_VENDOR=Homebrew, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=26.0.1, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=26.0.1, VM_VENDOR=Homebrew, OS_ARCH=aarch64}
+The client will now receive all logging from the daemon (pid: 89028). The daemon log file: /Users/dinhtrungkien/.gradle/daemon/8.7/daemon-89028.out.log
+Starting 6th build in daemon [uptime: 3 mins 26.275 secs, performance: 99%, GC rate: 0.00/s, heap usage: 0% of 2 GiB]
+Using 8 worker leases.
+Now considering [/Users/dinhtrungkien/Documents/GitHub/7Cam] as hierarchies to watch
+Watching the file system is configured to be enabled if available
+File system watching is active
+Starting Build
+Caching disabled for Kotlin DSL script compilation (Settings/TopLevel/stage1) because:
+  Build cache is disabled
+Watched directory hierarchies: []
